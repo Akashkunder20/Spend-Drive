@@ -1,0 +1,226 @@
+.expense-editor-page {
+  min-height: calc(100vh - 76px);
+  padding: 48px 0;
+  background: #f5f8f6;
+}
+
+.expense-editor-wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.back-to-expenses {
+  margin-bottom: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #39775c;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.back-to-expenses:hover {
+  color: #163b32;
+  transform: translateX(-3px);
+}
+
+.expense-editor-card {
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid #e0e9e3;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(24, 59, 45, 0.08);
+}
+
+.expense-editor-header {
+  margin-bottom: 32px;
+}
+
+.editor-label {
+  display: block;
+  color: #529069;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.expense-editor-header h1 {
+  margin: 9px 0 7px;
+  color: #173b32;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 5vw, 40px);
+  letter-spacing: -1px;
+}
+
+.expense-editor-header p {
+  margin: 0;
+  color: #738078;
+  font-size: 14px;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.editor-field {
+  margin-bottom: 21px;
+}
+
+.editor-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #35453d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.editor-field label span {
+  color: #93a099;
+  font-weight: 500;
+}
+
+.expense-editor-card .form-control,
+.expense-editor-card .form-select {
+  min-height: 50px;
+  border: 1px solid #d8e3dc;
+  border-radius: 9px;
+  color: #20352b;
+  font-size: 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.expense-editor-card textarea.form-control {
+  min-height: 105px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+.expense-editor-card .form-control:focus,
+.expense-editor-card .form-select:focus {
+  border-color: #559475;
+  box-shadow: 0 0 0 4px rgba(85, 148, 117, 0.13);
+}
+
+.amount-input {
+  position: relative;
+}
+
+.amount-input span {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  z-index: 1;
+  color: #39775c;
+  font-size: 16px;
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+.amount-input input {
+  padding-left: 33px;
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 24px;
+  border-top: 1px solid #edf1ee;
+}
+
+.cancel-expense-btn,
+.save-expense-btn {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cancel-expense-btn {
+  border: 1px solid #d4e0d8;
+  background: #fff;
+  color: #5d6e64;
+}
+
+.save-expense-btn {
+  border: 1px solid #173b32;
+  background: #173b32;
+  color: #fff;
+}
+
+.cancel-expense-btn:hover {
+  border-color: #8fa398;
+  color: #173b32;
+}
+
+.save-expense-btn:hover:not(:disabled) {
+  background: #245443;
+  box-shadow: 0 8px 18px rgba(23, 59, 50, 0.2);
+  transform: translateY(-2px);
+}
+
+.save-expense-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.expense-editor-error {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid #ffd2d2;
+  border-radius: 9px;
+  background: #fff3f3;
+  color: #a32f2f;
+  font-size: 14px;
+}
+
+.expense-editor-loading {
+  min-height: 55vh;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  color: #5b6e63;
+  text-align: center;
+}
+
+.expense-loader {
+  width: 35px;
+  height: 35px;
+  margin: auto;
+  border: 3px solid #dceae1;
+  border-top-color: #3d8463;
+  border-radius: 50%;
+  animation: expenseSpin 0.75s linear infinite;
+}
+
+@keyframes expenseSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 576px) {
+  .expense-editor-page {
+    padding: 28px 0;
+  }
+
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-expense-btn,
+  .save-expense-btn {
+    width: 100%;
+  }
+}

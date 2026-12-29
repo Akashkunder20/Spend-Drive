@@ -1,5 +1,6 @@
 const express = require('express')
 const cors = require('cors')
+const helmet = require('helmet')
 require('dotenv').config()
 
 const connectDB = require('./config/db')
@@ -16,7 +17,9 @@ const app = express()
 connectDB()
 
 // Middleware
-app.use(cors())
+app.set('trust proxy', 1) // for one proxy, such as Render's
+app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }))
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }))
 app.use(express.json())
 app.use('/api/auth', authRoutes)
 app.use('/api/expenses', expenseRoutes)
@@ -34,7 +37,25 @@ app.get('/', (req, res) => {
     message: 'Expense Tracker Backend is running'
   })
 })
+app.use((err, req, res, next) => {
+  console.error(err)
 
+  if (err.name === 'MulterError') {
+    const message = err.code === 'LIMIT_FILE_SIZE'
+      ? 'File must be 5 MB or smaller'
+      : 'Upload failed'
+    return res.status(400).json({ message })
+  }
+
+  if (err.message.startsWith('Only JPG')) {
+    return res.status(400).json({ message: err.message })
+  }
+
+  const status = err.status || 500
+  res.status(status).json({
+    message: status < 500 ? 'Invalid request' : 'Server error'
+  })
+})
 
 const PORT = process.env.PORT || 5000
 

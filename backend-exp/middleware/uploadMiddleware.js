@@ -14,7 +14,12 @@ if (!fs.existsSync(uploadDirectory)) {
     recursive: true
   })
 }
-
+const EXTENSIONS = {
+  'image/jpeg': '.jpg',
+  'image/png': '.png',
+  'image/webp': '.webp',
+  'application/pdf': '.pdf'
+}
 // Storage configuration
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -26,7 +31,7 @@ const storage = multer.diskStorage({
       Date.now() +
       '-' +
       Math.round(Math.random() * 1E9) +
-      path.extname(file.originalname)
+      EXTENSIONS[file.mimetype]
 
     cb(null, uniqueName)
   }

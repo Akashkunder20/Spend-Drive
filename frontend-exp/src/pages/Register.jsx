@@ -52,7 +52,7 @@ function Register() {
   }
 
   return (
-    <main className="spend-auth-wrapper">
+  <main className="spend-auth-wrapper">
       {/* Soft Ambient Background Auras */}
       <div className="ambient-glow glow-top" />
       <div className="ambient-glow glow-bottom" />
@@ -135,45 +135,45 @@ function Register() {
               </span>
             </div>
             <div className="card-middle-balance">
-              <small>Total Balance Tracked</small>
-              <h3>$24,850<span className="decimal">.90</span></h3>
+              <small>Total Expenses</small>
+              <h3>₹24,850<span className="decimal">.90</span></h3>
             </div>
             <div className="card-bottom-row">
-              <span>•••• 8492</span>
-              <span className="card-growth-tag">▲ +18.4% this month</span>
+              <span>32 transactions</span>
+              <span className="card-growth-tag">₹8,420 this month</span>
             </div>
           </div>
 
-          {/* Floating Live Transaction Badges */}
+          {/* Floating Sample Expense Badges */}
           <div className="floating-chip chip-salary float-slow">
-            <div className="chip-icon bg-green">💵</div>
+            <div className="chip-icon bg-green">🧾</div>
             <div className="chip-text">
-              <span className="chip-label">Income Added</span>
-              <strong className="chip-value text-green">+$4,250.00</strong>
+              <span className="chip-label">Expense Added</span>
+              <strong className="chip-value">-₹450.00</strong>
             </div>
           </div>
 
           <div className="floating-chip chip-coin float-reverse">
-            <div className="chip-icon bg-gold">🪙</div>
+            <div className="chip-icon bg-gold">🛍️</div>
             <div className="chip-text">
-              <span className="chip-label">Auto-Saved</span>
-              <strong className="chip-value">+$340.00</strong>
+              <span className="chip-label">Shopping</span>
+              <strong className="chip-value">-₹1,299.00</strong>
             </div>
           </div>
 
           <div className="floating-chip chip-coffee float-fast">
             <div className="chip-icon bg-blue">☕</div>
             <div className="chip-text">
-              <span className="chip-label">Daily Dining</span>
-              <strong className="chip-value text-muted">-$14.50</strong>
+              <span className="chip-label">Food</span>
+              <strong className="chip-value text-muted">-₹145.00</strong>
             </div>
           </div>
 
           <div className="floating-chip chip-target float-medium">
-            <div className="chip-icon bg-purple">🎯</div>
+            <div className="chip-icon bg-purple">📊</div>
             <div className="chip-text">
-              <span className="chip-label">Monthly Target</span>
-              <strong className="chip-value">92% Reached</strong>
+              <span className="chip-label">Top Category</span>
+              <strong className="chip-value">Food</strong>
             </div>
           </div>
         </div>
@@ -182,13 +182,13 @@ function Register() {
         <div className="showcase-footer-info">
           <div className="status-pill">
             <span className="status-indicator" />
-            Spend Drive 2.0 • Real-Time Financial Telemetry
+            Spend Drive 2.0 • Simple Expense Tracking
           </div>
           <h1>Track your cashflow.<br />Command your future.</h1>
           <p>
-            Autonomous spending analytics, multi-currency clarity, and predictive budget
-            intelligence designed for everyday life.
-          </p>
+            Add your expenses, see where your money goes by category, and keep track of
+          each month.
+        </p>
         </div>
       </section>
 

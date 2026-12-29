@@ -1,0 +1,35 @@
+.swarm-cursor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.swarm-cursor-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.swarm-cursor-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Register page: draw particles above the page without blocking clicks */
+.register-swarm .swarm-cursor-canvas {
+  z-index: 9999;
+}
+/* Hide the swarm while using the register form */
+.register-swarm .swarm-cursor-canvas {
+  transition: opacity 0.25s ease;
+}
+
+.register-swarm:has(.registration-card:hover) .swarm-cursor-canvas,
+.register-swarm:has(.registration-card:focus-within) .swarm-cursor-canvas {
+  opacity: 0;
+}
